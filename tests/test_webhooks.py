@@ -47,3 +47,30 @@ def test_webhook_rejects_invalid_signature(client, app):
         },
     )
     assert response.status_code == 401
+
+
+def test_webhook_rejects_reused_event_id_with_different_payload(client, app):
+    integration_id = make_integration(app[0])
+    timestamp = str(int(time.time()))
+    first_body = json.dumps({"subject": "Original ticket"}).encode()
+    first_headers = {
+        "X-Webhook-Timestamp": timestamp,
+        "X-Webhook-Signature": sign_webhook("test-webhook-secret", timestamp, first_body),
+        "X-Event-ID": "evt-payload-conflict", "X-Event-Type": "ticket.created",
+        "Content-Type": "application/json",
+    }
+    first = client.post(
+        f"/api/v1/webhooks/{integration_id}", content=first_body, headers=first_headers
+    )
+    assert first.status_code == 202
+
+    changed_body = json.dumps({"subject": "Changed ticket"}).encode()
+    changed_headers = {
+        **first_headers,
+        "X-Webhook-Signature": sign_webhook("test-webhook-secret", timestamp, changed_body),
+    }
+    changed = client.post(
+        f"/api/v1/webhooks/{integration_id}", content=changed_body, headers=changed_headers
+    )
+    assert changed.status_code == 409
+    assert "different event type or payload" in changed.json()["detail"]
