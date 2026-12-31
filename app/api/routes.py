@@ -124,6 +124,7 @@ def create_integration(body: IntegrationCreateRequest,
         tenant_id=tenant.id, name=body.name, provider=body.provider, signing_secret=secret
     )
     db.add(integration)
+    db.flush()  # Assign the integration ID before the audit record references it.
     write_audit(db, tenant.id, "tenant_api_key", "integration.created",
                 "integration", integration.id, {"provider": body.provider})
     db.commit()
