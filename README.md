@@ -40,7 +40,7 @@ FastAPI Ingress ----> Signature / replay checks
           Audit Log + Dashboard
 ```
 
-See [architecture](docs/ARCHITECTURE.md), [connector contract](docs/CONNECTORS.md), [threat model](docs/THREAT_MODEL.md), and [runbook](docs/RUNBOOK.md).
+See [architecture](docs/ARCHITECTURE.md), [connector contract](docs/CONNECTORS.md), [customer discovery brief](docs/CUSTOMER_DISCOVERY.md), [integration playbook](docs/INTEGRATION_PLAYBOOK.md), [success metrics](docs/SUCCESS_METRICS.md), [threat model](docs/THREAT_MODEL.md), and [runbook](docs/RUNBOOK.md).
 
 ## What works
 
