@@ -51,7 +51,7 @@ See [architecture](docs/ARCHITECTURE.md), [connector contract](docs/CONNECTORS.m
 - Optional OpenAI-compatible JSON triage; deterministic rules remain the fallback.
 - Explicit approval gate for high-impact actions; AI output cannot execute writes.
 - Workflow state transitions and append-only audit records.
-- Dashboard, health/readiness endpoints, structured request logs, and metrics.
+- Dashboard, health/readiness endpoints, request correlation IDs, basic process metrics, and readiness checks.
 - Docker Compose, automated tests, linting, and CI.
 
 ## Quick start
@@ -103,7 +103,7 @@ ruff check .
 4. High-impact actions remain pending until a human approves them.
 5. Every state transition is written to the audit log.
 
-For external webhook senders, create an integration record through the bootstrap script, then sign the exact request bytes using the documented timestamped HMAC format in [CONNECTORS.md](docs/CONNECTORS.md).
+For external webhook senders, create an integration through POST /api/v1/integrations and save its one-time signing secret, then sign the exact request bytes using the documented timestamped HMAC format in [CONNECTORS.md](docs/CONNECTORS.md).
 
 ## API surface
 
