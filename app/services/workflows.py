@@ -32,6 +32,7 @@ def process_event(db: Session, event: InboundEvent, settings: Settings) -> Workf
                   "requires_approval": requires_approval},
     )
     db.add(run)
+    db.flush()  # Assign the generated run ID before the audit record references it.
     event.status = "processed"
     event.processed_at = datetime.now(timezone.utc)
     if not requires_approval:
