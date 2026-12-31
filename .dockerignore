@@ -1,0 +1,12 @@
+# Keep local configuration, databases, tests and VCS data out of build context.
+.git
+.github
+.env
+.venv
+__pycache__
+*.py[cod]
+*.db
+.pytest_cache
+.ruff_cache
+tests
+docs
